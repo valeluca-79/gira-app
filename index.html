@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101c">
+  <title>GIRA! - Eventi in Liguria</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #10101c;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding-bottom: 85px;
+    }
+
+    header {
+      padding: 25px 20px;
+      background: #19192b;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 900;
+      color: #b78aff;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      color: #aaaabe;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .hero {
+      margin: 20px;
+      padding: 25px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #6425a7, #24245d);
+    }
+
+    .hero h1 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #eee2ff;
+      line-height: 1.5;
+    }
+
+    .section {
+      padding: 10px 20px;
+    }
+
+    .section h2 {
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
+
+    .cities {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
+    .city {
+      border: 1px solid #49445f;
+      border-radius: 25px;
+      padding: 11px 17px;
+      background: #222238;
+      color: white;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .city.active {
+      background: #a45bfa;
+      border-color: #a45bfa;
+    }
+
+    .event {
+      background: #202034;
+      border-radius: 17px;
+      padding: 18px;
+      margin-bottom: 13px;
+      border: 1px solid #30304a;
+    }
+
+    .event .category {
+      color: #c99aff;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .event h3 {
+      font-size: 19px;
+      margin: 9px 0;
+    }
+
+    .event p {
+      color: #b9b9ca;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .event button {
+      margin-top: 15px;
+      background: #a45bfa;
+      color: white;
+      border: 0;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .empty {
+      color: #aaaabe;
+      padding: 15px 0;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #19192b;
+      border-top: 1px solid #34344b;
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 5px;
+    }
+
+    nav a {
+      color: #c7c4d6;
+      text-decoration: none;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    nav a:hover {
+      color: #c99aff;
+    }
+
+    footer {
+      text-align: center;
+      color: #77778c;
+      padding: 25px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">GIRA!</div>
+    <p>Scopri cosa succede in Liguria.</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Stasera dove si va?</h1>
+      <p>Feste, eventi, locali e nuove esperienze. Trova il tuo prossimo divertimento!</p>
+    </section>
+
+    <section class="section">
+      <h2>Scegli la tua città</h2>
+
+      <div class="cities">
+        <button class="city active" data-city="Tutte">Tutte</button>
+        <button class="city" data-city="Genova">Genova</button>
+        <button class="city" data-city="Savona">Savona</button>
+        <button class="city" data-city="Imperia">Imperia</button>
+        <button class="city" data-city="La Spezia">La Spezia</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Eventi da scoprire ✨</h2>
+      <div id="events"></div>
+    </section>
+  </main>
+
+  <footer>
+    GIRA! - Il divertimento è vicino a te.
+  </footer>
+
+  <nav>
+    <a href="#home">🏠<br>Home</a>
+    <a href="#events">🎉<br>Eventi</a>
+    <a href="#cities">📍<br>Città</a>
+    <a href="#top">⭐<br>Preferiti</a>
+  </nav>
+
+  <script>
+    // Eventi dimostrativi: non sono appuntamenti reali.
+    const events = [
+      {
+        title: "Serata musicale",
+        city: "Genova",
+        category: "Musica",
+        date: "Evento dimostrativo",
+        place: "Genova"
+      },
+      {
+        title: "Festa sul mare",
+        city: "Savona",
+        category: "Festa",
+        date: "Evento dimostrativo",
+        place: "Savona"
+      },
+      {
+        title: "Musica e aperitivo",
+        city: "Imperia",
+        category: "Locali",
+        date: "Evento dimostrativo",
+        place: "Imperia"
+      },
+      {
+        title: "Weekend in compagnia",
+        city: "La Spezia",
+        category: "Tempo libero",
+        date: "Evento dimostrativo",
+        place: "La Spezia"
+      }
+    ];
+
+    const container = document.getElementById("events");
+    const buttons = document.querySelectorAll(".city");
+
+    function showEvents(city) {
+      container.innerHTML = "";
+
+      const filtered = city === "Tutte"
+        ? events
+        : events.filter(event => event.city === city);
+
+      if (filtered.length === 0) {
+        container.innerHTML =
+          '<p class="empty">Nessun evento disponibile.</p>';
+        return;
+      }
+
+      filtered.forEach(event => {
+        const card = document.createElement("article");
+        card.className = "event";
+
+        const category = document.createElement("div");
+        category.className = "category";
+        category.textContent = event.category;
+
+        const title = document.createElement("h3");
+        title.textContent = event.title;
+
+        const place = document.createElement("p");
+        place.textContent = "📍 " + event.place;
+
+        const date = document.createElement("p");
+        date.textContent = "📅 " + event.date;
+
+        card.append(category, title, place, date);
+        container.appendChild(card);
+      });
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        buttons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        showEvents(button.dataset.city);
+      });
+    });
+
+    showEvents("Tutte");
+  </script>
+
+</body>
+</html>
